@@ -1,8 +1,8 @@
-# PHQ Forecasting Baselines
+# Personalized Mental Health Monitoring
 
-Baselines for forecasting a person's next depression / anxiety questionnaire score from passive smartphone and
-wearable sensing plus their previous self-reports, on three longitudinal datasets: **CES** and **GLOBEM** (PHQ-4,
-0-12) and **Corona Health** (PHQ-9, 0-27).
+Predicting a person's current depression / anxiety questionnaire score from passive smartphone and wearable sensing
+plus their previous self-reports, on three longitudinal datasets: **CES** and **GLOBEM** (PHQ-4, 0-12) and
+**Corona Health** (PHQ-9, 0-27). This repository currently contains the baselines; the code of our method will follow.
 
 ## Task and setting
 

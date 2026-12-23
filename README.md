@@ -130,15 +130,11 @@ data/README.md     dataset sources and expected files
 
 ## Acknowledgements
 
-The re-implementations follow:
-- the GLOBEM platform (github.com/UW-EXP/GLOBEM), including its `permutations_hamming_max_200.npy`;
-- the DyCon prompts (github.com/seun9wanjin/DyCon, copied verbatim in `phqbench/baselines/dycon_prompt.py`);
-- Health-LLM (github.com/mitmedialab/Health-LLM);
-- classification-to-clinical (github.com/ubicomplab/classification-to-clinical);
-- I-HOPE (github.com/roycmeghna/I-HOPE);
-- the CHASE'26 PatchTST experiments.
-
-Please cite the original works when using these baselines.
+- GLOBEM: https://github.com/UW-EXP/GLOBEM
+- DyCon: https://github.com/seun9wanjin/DyCon
+- Health-LLM: https://github.com/mitmedialab/Health-LLM
+- Englhardt 2024: https://github.com/ubicomplab/classification-to-clinical
+- I-HOPE: https://github.com/roycmeghna/I-HOPE
 
 ## License
 

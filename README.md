@@ -123,6 +123,11 @@ phqbench/
 data/README.md     dataset sources and expected files
 ```
 
+## TODO
+
+- [x] Baselines: data preparation, the shared input setting, all baselines and evaluation
+- [ ] Code of our method (being organized)
+
 ## Acknowledgements
 
 The re-implementations follow:

@@ -1,14 +1,13 @@
 """Train / run baselines on one dataset. Results: results/<ds>/<model>/seed<seed>/ (phqbench.baselines.common).
 
-    python -m phqbench.run --dataset globem --models standard --seeds 42,43,44 --device cuda
-    python -m phqbench.run --dataset ces --models sota_ml --n-jobs 16
+    python -m phqbench.run --dataset globem --models ml,dl --seeds 42,43,44 --device cuda
+    python -m phqbench.run --dataset ces --models chikersal2021 --n-jobs 16
     python -m phqbench.run --dataset ces --models llm --llm-model deepseek-v4.1-flash-1017      # needs .env
 
 --models: comma list of model names or groups
-  standard  logistic_regression, decision_tree, random_forest, svm, xgboost, lightgbm, mlp, tcn, lstm_attention, transformer
-  sota_ml   wang2018, saeb2015, chikersal2021
-  sota_dl   globem_erm, globem_reorder, chase2026_patchtst, chase2026_patchtst_dist
-  llm       healthllm, englhardt2024, dycon2026 (API; seed 42)
+  ml   logistic_regression, decision_tree, random_forest, svm, xgboost, lightgbm, wang2018, saeb2015, chikersal2021
+  dl   mlp, tcn, lstm_attention, transformer, globem_erm, globem_reorder, chase2026_patchtst, chase2026_patchtst_dist
+  llm  healthllm, englhardt2024, dycon2026 (API; seed 42)
 Liu 2023 and TimeSRL train an LLM on a GPU: see phqbench/baselines/liu_pt.py and timesrl.py.
 """
 from __future__ import annotations
@@ -20,8 +19,8 @@ from phqbench.config import DATASETS
 
 def main(argv=None) -> int:
     from phqbench.baselines import standard, sota_dl, sota_ml
-    groups = {"standard": standard.MODELS, "sota_ml": list(sota_ml.MODELS), "sota_dl": list(sota_dl.MODELS),
-              "llm": ["healthllm", "englhardt2024", "dycon2026"]}
+    groups = {"ml": list(standard.ML_MODELS.values()) + list(sota_ml.MODELS),
+              "dl": list(standard.DL_MODELS) + list(sota_dl.MODELS), "llm": ["healthllm", "englhardt2024", "dycon2026"]}
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dataset", choices=DATASETS, required=True)
     ap.add_argument("--models", required=True)

@@ -30,17 +30,11 @@ anchor report with its age in days.
 
 ## Baselines
 
-| Group | Models | Module |
-|---|---|---|
-| Standard ML | Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost, LightGBM | `phqbench/baselines/standard.py` |
-| Standard DL | MLP, TCN, LSTM-Attention, Transformer | `phqbench/baselines/standard.py` |
-| SOTA ML | Wang 2018, Saeb 2015, Chikersal 2021 (GLOBEM re-implementations) | `phqbench/baselines/sota_ml.py` |
-| SOTA DL | GLOBEM 1D-CNN ERM, GLOBEM Reorder, CHASE'26 PatchTST (regression head, and a normal head for a score distribution) | `phqbench/baselines/sota_dl.py` |
-| LLM, training-free | Health-LLM, Englhardt 2024, DyCon (OpenAI-compatible API) | `phqbench/baselines/llm.py` |
-| LLM, trained (Qwen3-4B) | Liu 2023 (prompt tuning), TimeSRL (two-stage GRPO) | `phqbench/baselines/liu_pt.py`, `timesrl*.py` |
-
-Each module's docstring lists the original code or paper it follows and every adaptation made to fit the shared
-setting.
+| Group | Models |
+|---|---|
+| ML | Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost, LightGBM, Wang 2018, Saeb 2015, Chikersal 2021 |
+| DL | MLP, TCN, LSTM-Attention, Transformer, GLOBEM 1D-CNN ERM, GLOBEM Reorder, CHASE'26 PatchTST |
+| LLM | Health-LLM, Englhardt 2024, DyCon, Liu 2023, TimeSRL |
 
 ## Installation
 
@@ -58,11 +52,10 @@ Python 3.10+. GPU training uses PyTorch with CUDA. vLLM and peft are needed only
    python -m phqbench.data.prepare --dataset all
    ```
 
-2. **Standard and SOTA baselines.** Results are written to `results/<dataset>/<model>/seed<seed>/`.
+2. **ML and DL baselines.** Results are written to `results/<dataset>/<model>/seed<seed>/`.
 
    ```
-   python -m phqbench.run --dataset globem --models standard --device cuda
-   python -m phqbench.run --dataset globem --models sota_ml,sota_dl --device cuda
+   python -m phqbench.run --dataset globem --models ml,dl --device cuda
    ```
 
 3. **Training-free LLM baselines.** Copy `.env.example` to `.env` and set the endpoint, then:
@@ -115,10 +108,10 @@ phqbench/
   config.py        paths (PHQ_DATA_DIR, PHQ_RESULTS_DIR) and dataset constants
   data/            raw files -> windows, history, split, 28-day sensors
   inputs.py        the shared input setting
-  models/          standard ML / DL models and training loops
+  models/          ML / DL models and training loops
   baselines/       all baselines
   metrics.py       selection metric, readouts, paper metrics
-  run.py           entry point for the standard / SOTA / API-LLM baselines
+  run.py           entry point for the ML / DL / API-LLM baselines
   evaluate.py      test tables
 data/README.md     dataset sources and expected files
 ```
